@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2024-2025 프리미어리그 경기일정</title>
+  <link rel="stylesheet" href="./fixtures.css" />
+</head>
+<body>
+  <div class="epl-wrap">
+    <section class="epl-card" aria-label="2024-2025 프리미어리그 경기일정 필터">
+      <div class="epl-header">
+        <h2 class="epl-title">Premier League 경기일정</h2>
+        <span class="epl-season">2024-2025 시즌</span>
+      </div>
+
+      <form id="fixture-filter-form" class="filter-bar" onsubmit="return false;">
+        <input
+          type="search"
+          id="team-search"
+          class="filter-input"
+          placeholder="팀 이름 검색 (예: Liverpool, Arsenal)"
+          aria-label="팀 이름 검색"
+        />
+        <input
+          type="date"
+          id="date-filter"
+          class="filter-input"
+          aria-label="경기 날짜 선택"
+        />
+        <select id="status-filter" class="filter-input" aria-label="경기 상태 선택">
+          <option value="ALL">전체 상태</option>
+          <option value="FT">종료 (FT)</option>
+          <option value="NS">예정 (NS)</option>
+        </select>
+        <button type="button" id="reset-filter" class="filter-btn">초기화</button>
+      </form>
+    </section>
+
+    <section class="epl-card" aria-label="2024-2025 프리미어리그 경기 목록">
+      <div class="epl-header">
+        <h2 class="epl-title">경기 일정 및 결과</h2>
+        <span class="epl-season" id="fixture-count">총 0경기</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>날짜</th>
+              <th>시간</th>
+              <th class="team-col">홈</th>
+              <th>스코어</th>
+              <th class="team-col">원정</th>
+              <th>상태</th>
+            </tr>
+          </thead>
+          <tbody id="epl-fixtures-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let EPL_24_25_FIXTURES = [];
+
+    const tbodyEl = document.getElementById("epl-fixtures-body");
+    const countEl = document.getElementById("fixture-count");
+    const searchEl = document.getElementById("team-search");
+    const dateEl = document.getElementById("date-filter");
+    const statusEl = document.getElementById("status-filter");
+    const resetEl = document.getElementById("reset-filter");
+
+    function getStatusBadge(status) {
+      if (status === "FT") return `<span class="status-badge FT">종료</span>`;
+      if (status === "LIVE" || status === "1H" || status === "2H") return `<span class="status-badge LIVE">진행중</span>`;
+      return `<span class="status-badge NS">예정</span>`;
+    }
+
+    function formatScore(row) {
+      if (row.home_goals === null || row.home_goals === undefined || row.away_goals === null || row.away_goals === undefined) {
+        return "vs";
+      }
+      return `${row.home_goals} - ${row.away_goals}`;
+    }
+
+    function renderFixtures(rows) {
+      countEl.textContent = `총 ${rows.length}경기`;
+
+      if (!rows.length) {
+        tbodyEl.innerHTML = `<tr><td colspan="6" class="empty-cell">조건에 맞는 경기가 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbodyEl.innerHTML = rows.map((row) => `
+        <tr>
+          <td class="date-cell">${row.date}</td>
+          <td>${row.time || "-"}</td>
+          <td class="team-col">
+            <div class="team-box">
+              ${row.home_logo ? `<img src="${row.home_logo}" alt="${row.home_team}" loading="lazy" />` : ""}
+              <span>${row.home_team}</span>
+            </div>
+          </td>
+          <td class="score-cell">${formatScore(row)}</td>
+          <td class="team-col">
+            <div class="team-box">
+              ${row.away_logo ? `<img src="${row.away_logo}" alt="${row.away_team}" loading="lazy" />` : ""}
+              <span>${row.away_team}</span>
+            </div>
+          </td>
+          <td>${getStatusBadge(row.status)}</td>
+        </tr>
+      `).join("");
+    }
+
+    function applyFilter() {
+      const keyword = searchEl.value.trim().toLowerCase();
+      const selectedDate = dateEl.value;
+      const selectedStatus = statusEl.value;
+
+      const filtered = EPL_24_25_FIXTURES.filter((row) => {
+        const matchKeyword = !keyword ||
+          (row.home_team || "").toLowerCase().includes(keyword) ||
+          (row.away_team || "").toLowerCase().includes(keyword);
+        const matchDate = !selectedDate || row.date === selectedDate;
+        const matchStatus = selectedStatus === "ALL" ||
+          (selectedStatus === "FT" && row.status === "FT") ||
+          (selectedStatus === "NS" && row.status !== "FT");
+
+        return matchKeyword && matchDate && matchStatus;
+      });
+
+      renderFixtures(filtered);
+    }
+
+    async function loadFixtures() {
+      try {
+        const res = await fetch("./fixtures.json");
+        if (!res.ok) throw new Error("fixtures.json을 불러오지 못했습니다.");
+        const data = await res.json();
+        EPL_24_25_FIXTURES = Array.isArray(data) ? data : [];
+        applyFilter();
+      } catch (err) {
+        countEl.textContent = "총 0경기";
+        tbodyEl.innerHTML = `<tr><td colspan="6" class="empty-cell">fixtures.json을 불러오지 못했습니다. 로컬 서버로 열었는지와 JSON 문법을 확인해 주세요.</td></tr>`;
+      }
+    }
+
+    searchEl.addEventListener("input", applyFilter);
+    dateEl.addEventListener("change", applyFilter);
+    statusEl.addEventListener("change", applyFilter);
+
+    resetEl.addEventListener("click", () => {
+      searchEl.value = "";
+      dateEl.value = "";
+      statusEl.value = "ALL";
+      applyFilter();
+    });
+
+    loadFixtures();
+  </script>
+</body>
+</html>
