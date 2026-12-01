@@ -1,0 +1,136 @@
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --line: #e5e9f0;
+  --text: #1b222c;
+  --muted: #687385;
+  --accent: #3d195b;
+  --win: #16a34a;
+  --draw: #64748b;
+  --lose: #dc2626;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.epl-card {
+  max-width: 820px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.epl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.epl-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.epl-season {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  min-width: 620px;
+}
+
+th, td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  white-space: nowrap;
+}
+
+th {
+  background: #f8fafc;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+th.team-col, td.team-col {
+  text-align: left;
+}
+
+tbody tr:hover {
+  background: #f9fbff;
+}
+
+.rank-cell {
+  font-weight: 700;
+  width: 44px;
+}
+
+.team-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-box img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.points-cell {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.form-list {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.form-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.form-badge.W { background: var(--win); }
+.form-badge.D { background: var(--draw); }
+.form-badge.L { background: var(--lose); }
+.form-badge.empty {
+  background: #e2e8f0;
+  color: #64748b;
+}
