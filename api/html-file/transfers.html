@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREMIER LEAGUE HUB - 스쿼드 · 이적 현황</title>
+  <link rel="stylesheet" href="./transfers.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-group">
+        <a href="index.html" class="logo">
+          <span class="logo-pill">EPL</span>
+          <span>Logo</span>
+        </a>
+        <nav class="sub-nav" aria-label="하위 페이지 이동">
+          <a href="index.html">홈</a>
+          <a href="fixtures.html">경기일정</a>
+          <a href="standings.html">순위표</a>
+          <a href="team_stats.html">팀통계</a>
+          <a href="transfers.html" class="active">스쿼드·이적</a>
+        </nav>
+      </div>
+
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="search" id="quick-search" placeholder="상단 빠른 검색 (선수, 팀, 국적)" aria-label="상단 빠른 검색" />
+      </div>
+
+      <a href="index.html" class="btn-sm">메인으로</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" aria-label="스쿼드 및 선수 필터">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">2024-2025 스쿼드 및 선수 현황</h1>
+          <p class="page-sub">squads_2024.json 데이터를 바탕으로 팀별·포지션별 선수 기록을 조회합니다.</p>
+        </div>
+        <span class="page-sub" id="result-count">총 0명</span>
+      </div>
+
+      <div class="filter-row">
+        <div class="filter-controls">
+          <select id="team-filter" aria-label="팀 선택">
+            <option value="ALL">전체 팀</option>
+          </select>
+
+          <select id="pos-filter" aria-label="포지션 선택">
+            <option value="ALL">전체 포지션</option>
+            <option value="Attacker">Attacker</option>
+            <option value="Midfielder">Midfielder</option>
+            <option value="Defender">Defender</option>
+            <option value="Goalkeeper">Goalkeeper</option>
+          </select>
+
+          <select id="sort-filter" aria-label="정렬 기준">
+            <option value="attack">공격포인트순 (G+A)</option>
+            <option value="goals">득점순 (Goals)</option>
+            <option value="assists">도움순 (Assists)</option>
+            <option value="apps">출장순 (Appearances)</option>
+          </select>
+
+          <input type="text" id="detail-search" placeholder="선수명 또는 국적 검색" aria-label="선수명 또는 국적 검색" />
+          <button type="button" id="reset-btn" class="btn-sm">초기화</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel summary-strip" aria-label="필터 요약">
+      <div id="active-filter-text">전체 스쿼드 표시 중</div>
+      <div>최대 <strong>80명</strong>까지 화면에 표시됩니다.</div>
+    </section>
+
+    <section class="players-grid" id="players-grid" aria-label="선수 목록"></section>
+  </main>
+
+  <footer>
+    <p><strong>웹 프로그래밍 팀 프로젝트</strong> | Premier League 2024-2025 Hub</p>
+    <p style="margin-top:4px;">조장: 김경욱 (20233124) · 팀원: 박민서 (20233045) · 조현우 (20233071) · 방성철 (20253280)</p>
+  </footer>
+
+  <script src="./transfers.js"></script>
+</body>
+</html>
