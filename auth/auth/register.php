@@ -32,10 +32,15 @@ unset($_SESSION['old_user_id'], $_SESSION['old_nickname']);
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>회원가입</title>
-  <link rel="stylesheet" href="../css/sports.css">
+  <link rel="stylesheet" href="../../sports.css">
   <link rel="stylesheet" href="./css/auth.css">
 </head>
 <body>
+  <?php
+  $menuPrefix = '../../';
+  $currentPage = 'auth/auth/register.php';
+  require __DIR__ . '/../../menu.php';
+  ?>
   <main class="page">
     <h1>회원가입</h1>
 

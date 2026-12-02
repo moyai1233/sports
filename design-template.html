@@ -34,7 +34,10 @@
                     <input class="ui-input" type="search" placeholder="예: 손흥민">
                 </label>
                 <label class="ui-field">리그
-                    <select class="ui-input"><option>전체 리그</option><option>프리미어리그</option></select>
+                    <select class="ui-input">
+                        <option>전체 리그</option>
+                        <option>프리미어리그</option>
+                    </select>
                 </label>
                 <label class="ui-field">경기 날짜 <input class="ui-input" type="date"></label>
                 <fieldset>
@@ -60,12 +63,20 @@
                     <p>프리미어리그 · 20:00</p>
                     <details>
                         <summary>경기 정보</summary>
-                        <ul><li>에미레이츠 스타디움</li><li>한국 시간 기준</li></ul>
+                        <ul>
+                            <li>에미레이츠 스타디움</li>
+                            <li>한국 시간 기준</li>
+                        </ul>
                     </details>
                 </article>
                 <article class="ui-card">
                     <h3>이적 기록</h3>
-                    <dl><dt>조회된 이적</dt><dd>24건</dd><dt>최고 이적료</dt><dd>€45M</dd></dl>
+                    <dl>
+                        <dt>조회된 이적</dt>
+                        <dd>24건</dd>
+                        <dt>최고 이적료</dt>
+                        <dd>€45M</dd>
+                    </dl>
                     <label class="ui-field">시즌 진행률 65% <progress value="65" max="100">65%</progress></label>
                 </article>
             </div>
@@ -76,12 +87,36 @@
                 <table class="ui-table">
                     <caption>선수 이적료 비교 예시</caption>
                     <thead>
-                        <tr><th scope="col">선수</th><th scope="col">이전 구단</th><th scope="col">새 구단</th><th scope="col">이적료</th><th scope="col">상태</th></tr>
+                        <tr>
+                            <th scope="col">선수</th>
+                            <th scope="col">이전 구단</th>
+                            <th scope="col">새 구단</th>
+                            <th scope="col">이적료</th>
+                            <th scope="col">상태</th>
+                        </tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row">선수 A</th><td>아스널</td><td>첼시</td><td>€45M</td><td><span class="ui-badge ui-badge--success">완료</span></td></tr>
-                        <tr><th scope="row">선수 B</th><td>리버풀</td><td>토트넘</td><td>€32M</td><td><span class="ui-badge ui-badge--notice">협의 중</span></td></tr>
-                        <tr><th scope="row">선수 C</th><td>첼시</td><td>아스널</td><td>미공개</td><td><span class="ui-badge">예정</span></td></tr>
+                        <tr>
+                            <th scope="row">선수 A</th>
+                            <td>아스널</td>
+                            <td>첼시</td>
+                            <td>€45M</td>
+                            <td><span class="ui-badge ui-badge--success">완료</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">선수 B</th>
+                            <td>리버풀</td>
+                            <td>토트넘</td>
+                            <td>€32M</td>
+                            <td><span class="ui-badge ui-badge--notice">협의 중</span></td>
+                        </tr>
+                        <tr>
+                            <th scope="row">선수 C</th>
+                            <td>첼시</td>
+                            <td>아스널</td>
+                            <td>미공개</td>
+                            <td><span class="ui-badge">예정</span></td>
+                        </tr>
                     </tbody>
                 </table>
             </div>

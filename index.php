@@ -10,7 +10,12 @@
 
 <body>
     <?php $menuPrefix = './'; $currentPage = 'index.php'; require __DIR__ . '/menu.php'; ?>
-    <main class="page"><h1>Sports</h1></main>
+    <main class="page">
+        <h1>Sports</h1>
+        <div class="ui-actions">
+            <a class="ui-button ui-button--secondary" href="./auth/auth/register.php">회원가입</a>
+        </div>
+    </main>
 </body>
 
 </html>

@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/transfer-csv.php';
+require_once __DIR__ . '/transfer-db.php';
 
 // 검색 조건을 확인하고, 화면에서 사용할 검색 결과와 선택 목록을 반환합니다.
 function prepareTransferSearch(array $query): array
@@ -82,7 +82,7 @@ function prepareTransferSearch(array $query): array
     ) {
         $filterError = 'Top 개수는 1 이상의 정수로 입력해 주세요.';
     }
-    $transferSearch = searchTransferCsv($filters, $hasFilters && $filterError === '');
+    $transferSearch = searchTransferDatabase($filters, $hasFilters && $filterError === '');
     // 따옴표나 꺾쇠가 있어도 입력값을 HTML 코드로 해석하지 않도록 변환합니다.
     $escapedPlayerName = htmlspecialchars($filters['player_name'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 

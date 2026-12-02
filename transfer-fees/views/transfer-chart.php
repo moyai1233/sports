@@ -14,7 +14,7 @@ function renderTransferChart(array $transferSearch, string $filterError, bool $h
 ?>
     <section class="ui-card transfer-panel" aria-labelledby="chart-title">
         <h2 id="chart-title">이적 기록별 이적료</h2>
-        <?php if ($transferSearch['columns'] === null): ?>
+        <?php if (!$transferSearch['opened']): ?>
             <p>이적료 데이터를 읽을 수 없어 그래프를 표시할 수 없습니다.</p>
         <?php elseif ($filterError !== ''): ?>
             <p>검색 조건을 확인해 주세요.</p>
@@ -27,7 +27,8 @@ function renderTransferChart(array $transferSearch, string $filterError, bool $h
             <div class="transfer-chart-layout">
                 <div class="transfer-axis" aria-hidden="true">
                     <?php if ($maxFee > 0): ?>
-                        <?php // 막대와 같은 최대 금액을 4등분해 왼쪽 눈금을 표시합니다. ?>
+                        <?php // 막대와 같은 최대 금액을 4등분해 왼쪽 눈금을 표시합니다.
+                        ?>
                         <?php for ($tick = 4; $tick > 0; $tick--): ?>
                             <span>€<?= number_format($maxFee * $tick / 4, $maxFee < 4 ? 2 : 0) ?></span>
                         <?php endfor; ?>

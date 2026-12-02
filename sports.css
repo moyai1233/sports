@@ -2,8 +2,8 @@
     --background: #f3f7fe;
     --text: #44536B;
     --heading: #94BAFF;
-    --selected: #CFE6D0;
-    --hover: #FFD8CC;
+    --selected: #bce7be;
+    --hover: #CFE6D0;
 }
 
 * {
@@ -80,7 +80,7 @@ body {
     line-height: 1.75;
 }
 
-.page h1 + p {
+.page h1+p {
     margin-top: 1rem;
 }
 
@@ -103,8 +103,6 @@ body {
     padding: 0.5rem 0.875rem;
     border: 1px solid var(--text);
     border-radius: 0.625rem;
-    color: inherit;
-    font: inherit;
 }
 
 .ui-input {

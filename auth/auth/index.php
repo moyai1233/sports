@@ -8,7 +8,7 @@ $loggedIn = isset($_SESSION['user_id']);
 <head>
   <meta charset="utf-8">
   <title>로그인 상태 확인</title>
-  <link rel="stylesheet" href="../css/sports.css">
+  <link rel="stylesheet" href="../../sports.css">
   <link rel="stylesheet" href="./css/auth.css">
 </head>
 <body>
