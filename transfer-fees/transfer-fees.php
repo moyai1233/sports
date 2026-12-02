@@ -42,7 +42,7 @@ require_once __DIR__ . '/includes/transfer-search.php';
         }
 
         .transfer-chart-layout {
-            --plot-height: clamp(10rem, 25vw, 18rem);
+            --plot-height: clamp(15rem, 36vw, 26rem);
             display: grid;
             grid-template-columns: auto minmax(0, 1fr);
             gap: 0.5rem;
@@ -122,9 +122,7 @@ require_once __DIR__ . '/includes/transfer-search.php';
     <main class="page">
         <h1>이적료 비교</h1>
         <?php if (!$transferSearch['opened']): ?>
-            <p>이적료 데이터 파일을 읽을 수 없습니다.</p>
-        <?php elseif ($transferSearch['columns'] === null): ?>
-            <p>이적료 데이터 파일에서 필요한 열을 찾을 수 없습니다.</p>
+            <p>이적료 데이터를 불러올 수 없습니다. DB 연결과 SQL 데이터 가져오기를 확인해 주세요.</p>
         <?php elseif ($filterError !== ''): ?>
             <p role="alert"><?= $filterError ?></p>
         <?php elseif ($hasFilters): ?>
@@ -136,9 +134,6 @@ require_once __DIR__ . '/includes/transfer-search.php';
                 <?php endif; ?>
                 <?= count($transferSearch['matches']) ?>건 표시
             </p>
-            <?php if (!$transferSearch['players_available']): ?>
-                <p>선수 정보 파일을 읽을 수 없어 포지션과 나이를 확인할 수 없습니다.</p>
-            <?php endif; ?>
         <?php endif; ?>
         <p>선수와 이적 조건을 선택해 이적료를 비교하는 화면입니다.</p>
 
@@ -231,7 +226,7 @@ require_once __DIR__ . '/includes/transfer-search.php';
             renderTransferChart($transferSearch, $filterError, $hasFilters);
             ?>
         </div>
-        <?php if ($hasFilters && $filterError === '' && $transferSearch['columns'] !== null): ?>
+        <?php if ($hasFilters && $filterError === '' && $transferSearch['opened']): ?>
             <?php require __DIR__ . '/views/search-results.php'; ?>
         <?php endif; ?>
     </main>

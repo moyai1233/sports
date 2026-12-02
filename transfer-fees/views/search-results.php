@@ -4,7 +4,7 @@ if (!isset($transferSearch['matches'])) {
     return;
 }
 
-// 표에 표시할 CSV 열과 화면에 보일 제목을 같은 순서로 지정합니다.
+// 표에 표시할 데이터 열과 화면에 보일 제목을 같은 순서로 지정합니다.
 $tableColumns = [
     'player_name' => '선수명',
     'transfer_date' => '이적일',

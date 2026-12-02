@@ -27,7 +27,7 @@ unset($_SESSION['old_nickname']);
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>닉네임 변경</title>
-  <link rel="stylesheet" href="../css/sports.css">
+  <link rel="stylesheet" href="../../sports.css">
   <link rel="stylesheet" href="./css/auth.css">
 </head>
 <body>
