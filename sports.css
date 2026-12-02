@@ -52,11 +52,11 @@ body {
 
 .page h1 {
     margin: 0;
-    padding: clamp(1.5rem, 6vw, 4rem);
+    padding: clamp(1rem, 3vw, 2rem);
     background: var(--text);
     color: var(--heading);
     border-radius: 1.5rem;
-    font-size: clamp(2.25rem, 7vw, 5rem);
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: -0.04em;
 }
