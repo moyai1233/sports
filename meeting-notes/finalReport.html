@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8">
-<link rel="StyleSheet" href="../table.css" type="text/css" />
+<link rel="StyleSheet" href="./table.css" type="text/css" />
 
 <table>
   <colgroup>
@@ -37,8 +37,8 @@
       <div class=box>
         <p>이 프로젝트는 축구 데이터를 한곳에서 확인할 수 있는 스포츠 통계 대시보드를 PHP와 MySQL로 제작하였습니다.
           스포츠 API로 프리미어리그의 경기 일정, 순위, 팀 통계, 스쿼드 데이터를 수집하였고, EPL 7개 구단의 이적 기록을 데이터베이스에 저장하여 활용하였습니다.</p>
-        <p>주요 기능으로는 선수 이름·구단·포지션·이적 연도·이적료·나이 등의 조건으로 이적 기록을 검색하고 결과를 이적료 순 막대그래프로 보여주는 이적료 비교와,
-          아이디, 닉네임 중복 확인과 비밀번호 해시 저장을 적용한 회원가입·로그인을 구현하였습니다.
+        <p>주요 기능으로는 선수 이름, 구단, 포지션, 이적 연도, 이적료, 나이 등의 조건으로 이적 기록을 검색하고 결과를 이적료 순 막대그래프로 보여주는 이적료 비교와,
+          아이디, 닉네임 중복 확인과 비밀번호 해시 저장을 적용한 회원가입, 로그인을 구현하였습니다.
           모든 화면에는 공통 디자인 템플릿과 CSS를 적용하여 통일하였습니다.</p>
         <p>팀원 4명이 DB, 회원 기능, 이적료 비교, 화면 디자인으로 역할을 분담하여 개발하였고, GitHub를 이용하여 코드를 통합하고 관리하였습니다.</p>
       </div>
@@ -61,150 +61,295 @@
         </tr>
         <tr>
           <td>3.1 메인 화면</td>
+          <td>80</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>설계와 같이 왼쪽(즐겨찾기, League, 나의 팀), 가운데(날짜 이동, 캘린더, 정렬, 경기 목록), 오른쪽(리그 순위표)의 3단 구성으로 구현하였고, 상단에 팀명과 날짜를 검색하는 검색창과 공통 메뉴를 배치하였습니다.</p>
+            <p>2024-25 시즌 데이터를 기준으로 지난 경기 목록과 프리미어리그 순위표를 제공하며, 상단 로그인 영역은 로그인, 회원가입 버튼 방식으로 구성하여 로그인 후에는 마이페이지에서 계정 정보를 확인할 수 있도록 하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>3.2 경기 일정 화면</td>
+          <td>70</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>2024-25 시즌 프리미어리그 전체 380경기를 날짜, 시간, 홈 팀, 스코어, 원정 팀, 상태 순서의 표로 표시하고, 팀 이름, 날짜, 경기 상태(종료/예정)로 필터링할 수 있도록 구현하였습니다.</p>
+            <p>필터를 조합하면 원하는 날짜나 팀의 경기만 바로 확인할 수 있어, 전체 일정과 특정 경기 조회를 한 화면에서 처리할 수 있습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>3.3 선수 이적 검색 화면</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>설계와 같이 왼쪽에 검색 조건(선수 이름, 리그, 이적 전 구단, 이적 후 구단, 포지션, 이적 연도, 이적료 범위, 이적 당시 나이, 이적료 상위 개수)을 두고, 오른쪽에 검색 결과를 이적료 막대그래프와 표로 표시하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <th colspan="4">기능목록</th>
         </tr>
         <tr>
           <td>4.1 회원가입 및 로그인</td>
-          <td></td>
-          <td></td>
-          <td></td>
+          <td>100</td>
+          <td>80</td>
+          <td>
+            <p>회원가입, 로그인, 로그아웃, 닉네임 변경, 비밀번호 찾기를 구현하였습니다. 비밀번호는 password_hash로 해시하여 저장하고, 모든 SQL은 prepared statement로 작성하였습니다. 로그인 정보는 마이페이지의 내 계정에 표시됩니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.2 실시간 라이브 스코어</td>
+          <td>30</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>경기 목록에 스코어와 경기 상태 배지(종료, 진행중, 예정)를 표시하도록 구현하였습니다. 배지는 경기 상태 값에 따라 자동으로 바뀌며, 시연에서는 2024-25 시즌 경기 데이터 380건을 사용합니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.3 날짜별 경기 조회</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>메인 화면에서 이전, 다음 날짜 버튼과 캘린더로 날짜를 선택하면 해당 날짜의 경기만 표시됩니다. '시즌시작'과 '전체날짜' 버튼으로 시즌 첫날이나 전체 경기로 돌아갈 수 있습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.4 경기 목록 정렬 및 숨기기</td>
+          <td>90</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>기본, 시즌순, 인기순 3가지 정렬과 경기 목록 숨기기, 펼치기를 구현하였습니다. 날짜 선택, 검색과 함께 사용해도 정렬과 숨기기 상태가 유지됩니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.5 리그 순위표</td>
+          <td>90</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>메인 화면 오른쪽에 프리미어리그 순위, 경기 수, 득실, 승점을 표시하고, '전체보기'로 승, 무, 패까지 포함한 전체 순위표 화면으로 이동합니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.6 즐겨찾기</td>
+          <td>70</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>메인 화면에서 팀을 즐겨찾기하거나 '나의 팀'에 추가하면 마이페이지에서 확인하고 삭제할 수 있습니다. 관심 팀은 브라우저(localStorage)에 저장되어 새로고침해도 유지됩니다.</p>
+            <p>브라우저 저장 방식을 사용하여 로그인하지 않은 사용자도 바로 관심 팀을 등록할 수 있습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.7 경기 일정 및 상세 정보</td>
+          <td>70</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>경기 일정 화면에서 팀, 날짜, 상태 조건으로 원하는 경기를 찾고, 결과 행에서 날짜, 시간, 홈 팀, 스코어, 원정 팀, 경기 상태 등 경기 정보를 확인할 수 있습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.8 선수 이적 검색</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>선수 679명, 이적 기록 2,939건을 DB에 저장하고, 여러 검색 조건을 조합하여 조회할 수 있습니다. 이적 당시 나이는 생년월일과 이적일로 계산하며, 미공개 이적료와 0유로 이적을 구분하여 표시합니다.</p>
+          </td>
         </tr>
         <tr>
           <td>4.9 이적 데이터 시각화</td>
+          <td>100</td>
           <td></td>
+          <td>
+            <p>검색 결과를 이적 한 건당 막대 하나로 표시하고, 유로 눈금, 막대별 금액, 이적 날짜와 구단을 함께 보여주어 이적료를 한눈에 비교할 수 있습니다.</p>
+          </td>
+        </tr>
+        <tr>
+          <td>4.10 선수별 평가</td>
+          <td>0</td>
           <td></td>
-          <td></td>
+          <td>
+            <p>회의록 3에서 선수별 평가를 저장할 PlayerReview 테이블 구성을 설계하였으며, 회원 기능(users)과 연결하여 확장할 수 있도록 회원 테이블에 닉네임과 회원 번호를 준비하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <th colspan="4">검증시나리오 별 검증내용</th>
         </tr>
         <tr>
-          <td>5.1 회원가입·로그인 검증</td>
-          <td></td>
-          <td></td>
-          <td></td>
+          <td>5.1 회원가입, 로그인 검증</td>
+          <td>100</td>
+          <td>80</td>
+          <td>
+            <p>가입 후 로그아웃하고, 틀린 비밀번호로 로그인하면 오류 안내가 표시되며, 올바른 비밀번호로 다시 로그인하면 같은 아이디와 변경한 닉네임이 표시되는 것을 확인하였습니다. 같은 아이디, 닉네임으로 다시 가입하면 거절되는 것도 확인하였습니다.</p>
+          </td>
         </tr>
         <tr>
-          <td>5.2 경기 목록·순위표 데이터 일치</td>
+          <td>5.2 경기 목록, 순위표 데이터 일치</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>메인 화면과 경기 일정 화면에서 2024-09-02 경기가 모두 '맨유 0-3 리버풀'로 일치하고, 두 순위표에서 리버풀이 1위, 38경기, 승점 84(25승 × 3점 + 9무 × 1점)로 일치하는 것을 확인하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>5.3 날짜 이동 및 캘린더 조회</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>캘린더에서 2024-09-01을 선택한 뒤 다음, 이전 날짜 버튼을 누르면 9월 1일 3경기 → 9월 2일 1경기 → 9월 1일 3경기 순서로 바뀌는 것을 확인하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>5.4 정렬 및 숨기기 기능</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>9월 1일 경기에서 시즌순, 인기순 정렬 시 첫 경기의 홈 팀이 바뀌고, 숨기기 후 펼치기를 해도 3경기가 그대로 유지되는 것을 확인하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>5.5 즐겨찾기 유지</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>즐겨찾기와 나의 팀을 추가한 뒤 마이페이지를 새로고침해도 유지되고, 삭제하면 메인 화면의 별 표시도 해제되는 것을 확인하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>5.6 이적 검색 조건과 그래프</td>
+          <td>100</td>
           <td></td>
-          <td></td>
-          <td></td>
-        </tr>
-        <tr>
-          <td>5.7 리뷰·추천·선수 평가 저장</td>
-          <td></td>
-          <td></td>
-          <td></td>
+          <td>
+            <p>더 브라위너의 2012~2015년, 최소 1,000만 유로 조건에서 표 2행과 그래프 2개가 표시되고, 최소 이적료를 지우면 각각 7개로 늘어나 표와 그래프가 항상 일치하는 것을 확인하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <th colspan="4">각종보고서</th>
         </tr>
         <tr>
           <td>최종기획서</td>
-          <td></td>
-          <td></td>
-          <td></td>
+          <td>100</td>
+          <td>20</td>
+          <td>
+            <p>회의록에서 정한 화면 설계 스케치, 기능, DB 구성을 바탕으로 화면설계, 기능목록, 점검 시나리오를 작성하였습니다.</p>
+          </td>
         </tr>
         <tr>
           <td>결과보고서</td>
-          <td></td>
-          <td></td>
-          <td></td>
+          <td>100</td>
+          <td>20</td>
+          <td>
+            <p>GitHub 저장소의 실제 구현 코드와 발표 시나리오를 바탕으로 항목별 실현도와 검증 결과를 정리하였습니다.</p>
+          </td>
         </tr>
-        <caption align="bottom">※ 위의 항목들은 수정기획서와 동일하게 작성하여야 함. 단, 추가사항이 있다면 목록의 뒤에 추가할 수 있음.</caption>
       </table>
-      <p>3. DB 설계내용 테이블 (샘플)<img src="./DB샘플.png" width="800"></p>
-      <p>4. (있다면) 추가사항... ★ 우월성을 증명할 수 있는 내용</p>
-      <p>5. (있다면) 추가사항...</p>
-      <p>6. 개인별 회고(?) : 결과평가, 느낀점 등</p>
+
+      <p>3. DB 설계내용 테이블</p>
+      <p style='margin-left:20px;'>데이터베이스 이름은 002이며, 회원 정보와 이적료 데이터를 저장하는 3개의 테이블로 구성하였습니다.</p>
+      <p style='margin-left:20px;'>3.1 users (회원)</p>
+      <table style='margin-left:20px;'>
+        <colgroup>
+          <col width=150>
+          <col width=150>
+          <col width=150>
+          <col width=350>
+        </colgroup>
+        <tr bgcolor="lightyellow" align=center>
+          <td>컬럼</td>
+          <td>자료형</td>
+          <td>제약조건</td>
+          <td>설명</td>
+        </tr>
+        <tr><td>id</td><td>INT</td><td>PK, AUTO_INCREMENT</td><td>회원 번호</td></tr>
+        <tr><td>user_id</td><td>VARCHAR(20)</td><td>NOT NULL, UNIQUE</td><td>로그인 아이디 (영문, 숫자, _ 4~20자)</td></tr>
+        <tr><td>user_password</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>비밀번호 해시값 (password_hash)</td></tr>
+        <tr><td>nickname</td><td>VARCHAR(12)</td><td>NOT NULL, UNIQUE</td><td>화면에 표시되는 이름 (한글, 영문, 숫자 2~12자)</td></tr>
+        <tr><td>role</td><td>ENUM('user','admin')</td><td>NOT NULL, 기본값 user</td><td>회원 권한</td></tr>
+        <tr><td>created_at</td><td>DATETIME</td><td>기본값 현재 시각</td><td>가입일</td></tr>
+      </table>
+      <br />
+      <p style='margin-left:20px;'>3.2 transfer_fee_players (이적 선수, 679명)</p>
+      <table style='margin-left:20px;'>
+        <colgroup>
+          <col width=150>
+          <col width=150>
+          <col width=150>
+          <col width=350>
+        </colgroup>
+        <tr bgcolor="lightyellow" align=center>
+          <td>컬럼</td>
+          <td>자료형</td>
+          <td>제약조건</td>
+          <td>설명</td>
+        </tr>
+        <tr><td>player_id</td><td>INT UNSIGNED</td><td>PK</td><td>선수 번호</td></tr>
+        <tr><td>position</td><td>VARCHAR(20)</td><td>NOT NULL</td><td>포지션 (공격수, 미드필더, 수비수, 골키퍼)</td></tr>
+        <tr><td>birth_date</td><td>DATE</td><td>NULL 허용</td><td>생년월일 (이적 당시 나이 계산에 사용)</td></tr>
+      </table>
+      <br />
+      <p style='margin-left:20px;'>3.3 transfer_fee_records (이적 기록, 2,939건)</p>
+      <table style='margin-left:20px;'>
+        <colgroup>
+          <col width=150>
+          <col width=150>
+          <col width=150>
+          <col width=350>
+        </colgroup>
+        <tr bgcolor="lightyellow" align=center>
+          <td>컬럼</td>
+          <td>자료형</td>
+          <td>제약조건</td>
+          <td>설명</td>
+        </tr>
+        <tr><td>id</td><td>INT UNSIGNED</td><td>PK</td><td>이적 기록 번호</td></tr>
+        <tr><td>player_id</td><td>INT UNSIGNED</td><td>NOT NULL, INDEX</td><td>선수 번호 (transfer_fee_players와 연결)</td></tr>
+        <tr><td>player_name</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>선수 이름</td></tr>
+        <tr><td>transfer_date</td><td>DATE</td><td>NULL 허용</td><td>이적일</td></tr>
+        <tr><td>from_club_name</td><td>VARCHAR(255)</td><td>NOT NULL, INDEX</td><td>이적 전 구단</td></tr>
+        <tr><td>to_club_name</td><td>VARCHAR(255)</td><td>NOT NULL, INDEX</td><td>이적 후 구단</td></tr>
+        <tr><td>transfer_fee</td><td>DECIMAL(15,3)</td><td>NULL 허용</td><td>이적료(유로), 미공개는 NULL, 0유로는 0</td></tr>
+      </table>
+      <p style='margin-left:20px;'>※ 경기 일정, 순위, 팀 통계는 API로 수집한 JSON 파일을 사용하고, 즐겨찾기와 나의 팀은 브라우저(localStorage)에 저장합니다.</p>
+
+      <p>4. 추가사항 ★ 우월성을 증명할 수 있는 내용</p>
+      <p style='margin-left:20px;'>4.1 기획 외 추가 기능</p>
+      <ul style='margin-left:20px;'>
+        <li>닉네임: 리뷰, 평가 등에 로그인 아이디 대신 표시할 수 있도록 중복 불가 닉네임을 추가하고, 가입 후 변경할 수 있도록 하였습니다.</li>
+        <li>관리자 권한: 회원 테이블에 권한(role)을 두고, 관리자 전용 페이지는 권한 확인 파일(admin_check.php)로 접근을 제한하였습니다.</li>
+        <li>비밀번호 찾기: 아이디와 닉네임을 확인한 뒤 관리자 문의로 안내하여, 공개 정보인 닉네임만으로 비밀번호가 바뀌지 않도록 하였습니다.</li>
+        <li>마이페이지: 내 계정 정보와 관심 팀(즐겨찾기, 나의 팀)을 한 화면에서 관리할 수 있습니다.</li>
+      </ul>
+      <p style='margin-left:20px;'>4.2 보안</p>
+      <ul style='margin-left:20px;'>
+        <li>비밀번호는 원문 없이 해시값으로만 저장하여, DB가 유출되어도 비밀번호를 알 수 없습니다.</li>
+        <li>모든 SQL을 prepared statement로 작성하여 SQL 인젝션을 막았습니다.</li>
+        <li>화면에 출력하는 입력값은 htmlspecialchars로 처리하여 스크립트 삽입(XSS)을 막았습니다.</li>
+        <li>로그인 성공 시 세션 ID를 새로 발급하고, DB 오류의 상세 내용은 화면이 아닌 서버 로그에만 기록하였습니다.</li>
+      </ul>
+      <p style='margin-left:20px;'>4.3 데이터와 화면 품질</p>
+      <ul style='margin-left:20px;'>
+        <li>EPL 7개 구단의 이적 기록 2,939건을 DB로 구축하고, 9가지 검색 조건을 자유롭게 조합할 수 있도록 하였습니다.</li>
+        <li>UI 디자인 템플릿(design-template.html)과 공통 CSS, 공통 메뉴를 만들어 모든 화면의 디자인을 통일하였습니다.</li>
+        <li>항목별 발표, 검증 시나리오(demo-scenario.md)를 문서로 정리하여 누구나 같은 절차로 기능을 확인할 수 있도록 하였습니다.</li>
+      </ul>
+
+      <p>5. 추가사항: 향후 확장 계획</p>
+      <ul style='margin-left:20px;'>
+        <li>실시간 라이브 스코어: 현재 시즌 데이터를 API로 주기적으로 받아와 진행 중인 경기 스코어 자동 갱신</li>
+        <li>경기 리뷰, 추천, 선수 평가: 회의록 3에서 설계한 테이블(MatchReview, Recommend, PlayerReview)과 회원 기능을 연결하여 커뮤니티 기능으로 확장</li>
+        <li>즐겨찾기: 회원 계정(DB)에도 저장하여 다른 기기에서도 같은 관심 팀 사용</li>
+        <li>리그 확장: 프리미어리그 외 리그의 순위표와 경기 일정 추가</li>
+        <li>관리자 기능: 관리자가 회원 비밀번호를 초기화할 수 있는 페이지 추가</li>
+      </ul>
+
+      <p>6. 개인별 회고: 결과평가, 느낀점 등</p>
       <p style='margin-left:20px;'>6.1 20233124 김경욱</p>
+      <p style='margin-left:40px;'>회원가입, 로그인, 닉네임, 비밀번호 찾기 등 회원 기능을 맡아 계획한 기능을 모두 구현하였습니다.
+        비밀번호를 해시값으로만 저장해야 하는 이유와 SQL 인젝션을 막는 방법을 직접 적용해 보면서 웹 보안의 기본을 이해할 수 있었습니다.
+        각자 만든 파일을 합칠 때 DB 이름이나 파일 경로가 달라 문제가 생기는 것을 겪으며, 처음에 공통 규칙을 정하는 것이 중요하다는 것을 느꼈습니다.</p>
       <p style='margin-left:20px;'>6.2 20233045 박민서</p>
+      <p style='margin-left:40px;'></p>
       <p style='margin-left:20px;'>6.3 20233071 조현우</p>
+      <p style='margin-left:40px;'></p>
       <p style='margin-left:20px;'>6.4 20253280 방성철</p>
-      <p>※ 이 작성지침은 삭제!!</p>
+      <p style='margin-left:40px;'></p>
 
       <br /><br /><br /><br /><br /><br /><br /><br /><br /><br />
     </td>
