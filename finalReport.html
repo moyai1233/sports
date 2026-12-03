@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<link rel="StyleSheet" href="./table.css" type="text/css" />
+
+<table>
+  <colgroup><col width=180><col width=180><col width=180><col width=180><col width=180></colgroup>
+  <tr align=center><th>팀명</th><td colspan=2>팀명</td><th>제출일</th><td>2024.12.09</td></tr>
+  <tr align=center><th>작성자</th><td>20233124 김경욱</td><td>20233045 박민서</td><td>20233071 조현우</td><td>20253280 방성철</td></tr>
+  <tr align=center><th>결과보고서 제목</th><td colspan=4>데이터에 기반한 대시보드 작성</td></tr>
+  <tr><th>결과보고서 내용</th><td colspan=4 style='border-bottom : 1px solid white;'></td></tr>
+  <tr><td colspan=5><br/>
+    <p>1. 프로젝트 개요</p>
+      <div class=box>
+        <p>이 프로젝트는 축구 데이터를 한곳에서 확인할 수 있는 스포츠 통계 대시보드를 PHP와 MySQL로 제작하였습니다.
+        스포츠 API로 프리미어리그의 경기 일정, 순위, 팀 통계, 스쿼드 데이터를 수집하였고, EPL 7개 구단의 이적 기록을 데이터베이스에 저장하여 활용하였습니다.</p>
+        <p>주요 기능으로는 선수 이름·구단·포지션·이적 연도·이적료·나이 등의 조건으로 이적 기록을 검색하고 결과를 이적료 순 막대그래프로 보여주는 이적료 비교와,
+        아이디, 닉네임 중복 확인과 비밀번호 해시 저장을 적용한 회원가입·로그인을 구현하였습니다.
+        모든 화면에는 공통 디자인 템플릿과 CSS를 적용하여 통일하였습니다.</p>
+        <p>팀원 4명이 DB, 회원 기능, 이적료 비교, 화면 디자인으로 역할을 분담하여 개발하였고, GitHub를 이용하여 코드를 통합하고 관리하였습니다.</p>
+      </div>
+    <p>2. 프로젝트 구현 내용 ★★</p>
+    <table>
+      <colgroup><col width=200><col width=100><col width=100><col width=600></colgroup>
+      <tr bgcolor="lightyellow" align=center><td>항목</td><td>실현도(%)</td><td>AI활용(%)</td><td>추가 설명</td></tr>
+      <tr><th colspan="4">화면설계</th></tr>
+      <tr><td>3.1 메인 화면</td><td></td><td></td><td></td></tr>
+      <tr><td>3.2 경기 일정 화면</td><td></td><td></td><td></td></tr>
+      <tr><td>3.3 선수 이적 검색 화면</td><td></td><td></td><td></td></tr>
+      <tr><th colspan="4">기능목록</th></tr>
+      <tr><td>4.1 회원가입 및 로그인</td><td></td><td></td><td></td></tr>
+      <tr><td>4.2 실시간 라이브 스코어</td><td></td><td></td><td></td></tr>
+      <tr><td>4.3 날짜별 경기 조회</td><td></td><td></td><td></td></tr>
+      <tr><td>4.4 경기 목록 정렬 및 숨기기</td><td></td><td></td><td></td></tr>
+      <tr><td>4.5 리그 순위표</td><td></td><td></td><td></td></tr>
+      <tr><td>4.6 즐겨찾기</td><td></td><td></td><td></td></tr>
+      <tr><td>4.7 경기 일정 및 상세 정보</td><td></td><td></td><td></td></tr>
+      <tr><td>4.8 선수 이적 검색</td><td></td><td></td><td></td></tr>
+      <tr><td>4.9 이적 데이터 시각화</td><td></td><td></td><td></td></tr>
+      <tr><td>4.10 경기 리뷰 및 추천/비추천</td><td></td><td></td><td></td></tr>
+      <tr><td>4.11 선수별 평가</td><td></td><td></td><td></td></tr>
+      <tr><th colspan="4">검증시나리오 별 검증내용</th></tr>
+      <tr><td>5.1 회원가입·로그인 검증</td><td></td><td></td><td></td></tr>
+      <tr><td>5.2 경기 목록·순위표 데이터 일치</td><td></td><td></td><td></td></tr>
+      <tr><td>5.3 날짜 이동 및 캘린더 조회</td><td></td><td></td><td></td></tr>
+      <tr><td>5.4 정렬 및 숨기기 기능</td><td></td><td></td><td></td></tr>
+      <tr><td>5.5 즐겨찾기 유지</td><td></td><td></td><td></td></tr>
+      <tr><td>5.6 이적 검색 조건과 그래프</td><td></td><td></td><td></td></tr>
+      <tr><td>5.7 리뷰·추천·선수 평가 저장</td><td></td><td></td><td></td></tr>
+      <tr><th colspan="4">각종보고서</th></tr>
+      <tr><td>최종기획서</td><td></td><td></td><td></td></tr>
+      <tr><td>결과보고서</td><td></td><td></td><td></td></tr>
+      <caption align="bottom">※ 위의 항목들은 수정기획서와 동일하게 작성하여야 함. 단, 추가사항이 있다면 목록의 뒤에 추가할 수 있음.</caption>
+    </table>
+    <p>3. DB 설계내용 테이블 (샘플)<img src="./DB샘플.png" width="800"></p>
+    <p>4. (있다면) 추가사항... ★ 우월성을 증명할 수 있는 내용</p>
+    <p>5. (있다면) 추가사항...</p>
+    <p>6. 개인별 회고(?) : 결과평가, 느낀점 등</p>
+      <p style='margin-left:20px;'>6.1 20233124 김경욱</p>
+      <p style='margin-left:20px;'>6.2 20233045 박민서</p>
+      <p style='margin-left:20px;'>6.3 20233071 조현우</p>
+      <p style='margin-left:20px;'>6.4 20253280 방성철</p>
+    <p>※ 이 작성지침은 삭제!!</p>
+
+    <br/><br/><br/><br/><br/><br/><br/><br/><br/><br/>
+  </td></tr>
+
+</table>
