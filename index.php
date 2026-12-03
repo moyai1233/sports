@@ -9,12 +9,12 @@
 </head>
 
 <body>
-    <?php $menuPrefix = './'; $currentPage = 'index.php'; require __DIR__ . '/menu.php'; ?>
+    <header class="home-header">
+        <?php $menuPrefix = './'; $currentPage = 'index.php'; require __DIR__ . '/menu.php'; ?>
+        <a class="ui-button ui-button--secondary home-signup" href="./auth/auth/register.php">회원가입</a>
+    </header>
     <main class="page">
         <h1>Sports</h1>
-        <div class="ui-actions">
-            <a class="ui-button ui-button--secondary" href="./auth/auth/register.php">회원가입</a>
-        </div>
     </main>
 </body>
 
