@@ -11,7 +11,10 @@ async function loadSharedSiteMenu() {
     const nav = template.content.querySelector(".site-nav");
     if (!nav) return;
 
-    // 메뉴 링크는 현재 HTML의 위치가 아니라 menu.php의 위치를 기준으로 연결합니다.
+    // 공통 메뉴의 로고와 링크 경로는 menu.php가 있는 폴더를 기준으로 연결합니다.
+    for (const image of nav.querySelectorAll("img[src]")) {
+      image.src = new URL(image.getAttribute("src"), menuUrl).href;
+    }
     for (const link of nav.querySelectorAll("a[href]")) {
       const target = new URL(link.getAttribute("href"), menuUrl);
       link.href = target.href;

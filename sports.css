@@ -27,6 +27,7 @@ body {
 .site-nav {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 0.5rem;
     padding: 0.5rem;
     margin-bottom: clamp(1rem, 3vw, 2rem);
@@ -40,6 +41,19 @@ body {
     color: inherit;
     font-weight: 650;
     text-decoration: none;
+}
+
+.site-nav .site-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0.75rem;
+}
+
+.site-home img {
+    display: block;
+    width: clamp(4rem, 7vw, 5rem);
+    height: auto;
 }
 
 .api-page .epl-wrap,
