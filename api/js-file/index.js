@@ -19,13 +19,26 @@ let selectedTeam = "";
 let onlyFavorites = false;
 let sortMode = "default";
 
-let favorites = JSON.parse(localStorage.getItem("epl_fav_teams") || "[]");
-let myTeams = JSON.parse(localStorage.getItem("epl_my_teams") || "[]");
+const { favorites: favoritesKey, myTeams: myTeamsKey } = teamPreferences.keys;
+let favorites = teamPreferences.read(favoritesKey);
+let myTeams = teamPreferences.read(myTeamsKey);
 
-function savePrefs() {
-  localStorage.setItem("epl_fav_teams", JSON.stringify(favorites));
-  localStorage.setItem("epl_my_teams", JSON.stringify(myTeams));
+function refreshTeamPreferences() {
+  favorites = teamPreferences.read(favoritesKey);
+  myTeams = teamPreferences.read(myTeamsKey);
+  renderSidebar();
+  renderFinishedMatches();
 }
+
+// 다른 탭에서 삭제하거나 뒤로 돌아왔을 때 목록을 다시 읽습니다.
+window.addEventListener("storage", (event) => {
+  if (event.storageArea === localStorage && [null, favoritesKey, myTeamsKey].includes(event.key)) {
+    refreshTeamPreferences();
+  }
+});
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) refreshTeamPreferences();
+});
 
 function getUniqueTeams() {
   const map = new Map();
@@ -46,7 +59,7 @@ function toggleFavorite(teamName, event) {
   } else {
     favorites.push(teamName);
   }
-  savePrefs();
+  teamPreferences.save(favoritesKey, favorites);
   renderSidebar();
   renderFinishedMatches();
 }
@@ -134,7 +147,7 @@ function renderSidebar() {
         const rem = btn.getAttribute("data-remove-my");
         myTeams = myTeams.filter((x) => x !== rem);
         if (selectedTeam === rem) selectedTeam = "";
-        savePrefs();
+        teamPreferences.save(myTeamsKey, myTeams);
         renderSidebar();
         renderFinishedMatches();
       });
@@ -309,7 +322,7 @@ document.getElementById("add-team-btn").addEventListener("click", () => {
   const val = document.getElementById("add-team-select").value;
   if (!val || myTeams.includes(val)) return;
   myTeams.push(val);
-  savePrefs();
+  teamPreferences.save(myTeamsKey, myTeams);
   renderSidebar();
 });
 
@@ -338,13 +351,17 @@ function renderAuth(userId) {
     });
   }
 }
-renderAuth(localStorage.getItem("epl_user_id") || "");
+// PHP 홈은 자체 회원가입 링크를 사용하므로 이 영역이 있을 때만 초기화합니다.
+if (authArea) {
+  renderAuth(localStorage.getItem("epl_user_id") || "");
+}
 
 async function initMain() {
   try {
     const [fixRes, standRes] = await Promise.all([
-      fetch("./fixtures.json"),
-      fetch("./standings.json")
+      // fetch 상대 경로는 JS 파일이 아니라 홈 페이지(index.php)의 위치를 기준으로 합니다.
+      fetch("./api/json/fixtures.json"),
+      fetch("./api/json/standings.json")
     ]);
     if (fixRes.ok) {
       const fData = await fixRes.json();

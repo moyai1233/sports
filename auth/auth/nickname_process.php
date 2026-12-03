@@ -43,5 +43,6 @@ try {
 }
 
 $_SESSION['nickname'] = $nickname;   // 세션도 새 닉네임으로
-header('Location: nickname_edit.php?done=1');
+$_SESSION['nickname_updated'] = true;
+header('Location: ../../my-page/my-page.php');
 exit;

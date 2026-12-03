@@ -1,6 +1,6 @@
 -- 회원 테이블 (회의록 3: user_id, user_password)
-CREATE DATABASE IF NOT EXISTS sports_db DEFAULT CHARACTER SET utf8mb4;
-USE sports_db;
+CREATE DATABASE IF NOT EXISTS `002` DEFAULT CHARACTER SET utf8mb4;
+USE `002`;
 
 CREATE TABLE IF NOT EXISTS users (
   id            INT AUTO_INCREMENT PRIMARY KEY,

@@ -3,7 +3,7 @@ session_start();
 
 // 이미 로그인한 상태면 메인으로
 if (isset($_SESSION['user_id'])) {
-    header('Location: index.php');
+    header('Location: ../../my-page/my-page.php');
     exit;
 }
 
@@ -28,6 +28,11 @@ unset($_SESSION['old_user_id']);
   <link rel="stylesheet" href="./css/auth.css">
 </head>
 <body>
+  <?php
+  $menuPrefix = '../../';
+  $currentPage = 'auth/auth/login.php';
+  require __DIR__ . '/../../menu.php';
+  ?>
   <main class="page">
     <h1>로그인</h1>
 

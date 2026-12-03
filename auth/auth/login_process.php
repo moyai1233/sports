@@ -41,5 +41,5 @@ $_SESSION['user_no'] = $user['id'];  // users.id (즐겨찾기·리뷰 테이블
 $_SESSION['role']    = $user['role']; // 'user' 또는 'admin'
 $_SESSION['nickname'] = $user['nickname']; // 화면에 보여줄 이름
 
-header('Location: index.php');
+header('Location: ../../my-page/my-page.php');
 exit;

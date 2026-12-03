@@ -16,7 +16,6 @@ $messages = [
     'db'     => '서버 오류가 발생했습니다. 잠시 후 다시 시도하세요.',
 ];
 $error = $messages[$_GET['error'] ?? ''] ?? '';
-$done  = isset($_GET['done']);
 
 $oldNick = $_SESSION['old_nickname'] ?? '';
 unset($_SESSION['old_nickname']);
@@ -31,14 +30,16 @@ unset($_SESSION['old_nickname']);
   <link rel="stylesheet" href="./css/auth.css">
 </head>
 <body>
+  <?php
+  $menuPrefix = '../../';
+  $currentPage = 'auth/auth/nickname_edit.php';
+  require __DIR__ . '/../../menu.php';
+  ?>
   <main class="page">
     <h1>닉네임 변경</h1>
 
     <section class="ui-card auth-card">
       <form class="ui-stack" action="nickname_process.php" method="post">
-        <?php if ($done): ?>
-          <p class="ui-notice ui-notice--success">닉네임이 변경되었습니다.</p>
-        <?php endif; ?>
         <?php if ($error): ?>
           <p class="ui-notice ui-notice--error" role="alert"><?= htmlspecialchars($error) ?></p>
         <?php endif; ?>
@@ -53,7 +54,7 @@ unset($_SESSION['old_nickname']);
 
         <div class="ui-actions">
           <button class="ui-button" type="submit">변경하기</button>
-          <a class="ui-button ui-button--secondary" href="index.php">돌아가기</a>
+          <a class="ui-button ui-button--secondary" href="../../my-page/my-page.php">돌아가기</a>
         </div>
       </form>
     </section>

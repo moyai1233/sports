@@ -57,11 +57,11 @@ function searchTransferDatabase(array $filters, bool $applyFilters): array
     if ($conditions !== []) {
         $query .= ' WHERE ' . implode(' AND ', $conditions);
     }
-    // Top은 검증된 정수입니다. 금액이 같으면 id 순서로 정렬합니다.
-    $query .= $top > 0 ? ' ORDER BY transfer_fee DESC, id LIMIT ' . $top : ' ORDER BY id';
+    // Top은 이적료순, 일반 검색은 최신 이적일순입니다. 동점이나 같은 날짜는 id로 정렬합니다.
+    $query .= $top > 0 ? ' ORDER BY transfer_fee DESC, id LIMIT ' . $top : ' ORDER BY transfer_date DESC, id';
 
     try {
-        // 로그인 기능과 같은 sports_db 연결 설정을 사용합니다.
+        // 로그인 기능과 같은 002 연결 설정을 사용합니다.
         require __DIR__ . '/../../auth/db.php';
         // 쿼리를 실행하고, 각 행을 열 이름으로 접근할 수 있는 배열로 가져옵니다.
         $matches = $conn->execute_query($query, $params)->fetch_all(MYSQLI_ASSOC);

@@ -1,8 +1,13 @@
 <?php
+$menuPrefix = $menuPrefix ?? './';
+$currentPage = $currentPage ?? '';
 $menuItems = [
     'index.php' => '홈',
     'transfer-fees/transfer-fees.php' => '이적료 비교',
-    'fixtures/fixtures.php' => '경기 일정',
+    'api/html-file/fixtures.html' => '경기 일정',
+    'api/html-file/standings.html' => '순위표',
+    'api/html-file/team_stats.html' => '팀 통계',
+    'api/html-file/transfers.html' => '스쿼드·이적',
     'my-page/my-page.php' => '마이페이지',
 ];
 ?>

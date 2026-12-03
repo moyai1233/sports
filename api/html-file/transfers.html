@@ -1,34 +1,29 @@
 <!DOCTYPE html>
 <html lang="ko">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PREMIER LEAGUE HUB - 스쿼드 · 이적 현황</title>
-  <link rel="stylesheet" href="./transfers.css" />
+  <link rel="stylesheet" href="../../sports.css" />
+  <link rel="stylesheet" href="../css-file/transfers.css" />
+  <script src="../js-file/site-menu.js" defer></script>
 </head>
-<body>
+
+<body class="api-page">
+  <header data-site-menu>
+    <nav class="site-nav" aria-label="주 메뉴"><a href="../../index.php">홈</a></nav>
+  </header>
+  <div class="page api-page-title">
+    <h1>스쿼드·이적</h1>
+  </div>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="logo-group">
-        <a href="index.html" class="logo">
-          <span class="logo-pill">EPL</span>
-          <span>Logo</span>
-        </a>
-        <nav class="sub-nav" aria-label="하위 페이지 이동">
-          <a href="index.html">홈</a>
-          <a href="fixtures.html">경기일정</a>
-          <a href="standings.html">순위표</a>
-          <a href="team_stats.html">팀통계</a>
-          <a href="transfers.html" class="active">스쿼드·이적</a>
-        </nav>
-      </div>
-
       <div class="search-box">
         <span>🔍</span>
         <input type="search" id="quick-search" placeholder="상단 빠른 검색 (선수, 팀, 국적)" aria-label="상단 빠른 검색" />
       </div>
 
-      <a href="index.html" class="btn-sm">메인으로</a>
     </div>
   </header>
 
@@ -82,6 +77,7 @@
     <p style="margin-top:4px;">조장: 김경욱 (20233124) · 팀원: 박민서 (20233045) · 조현우 (20233071) · 방성철 (20253280)</p>
   </footer>
 
-  <script src="./transfers.js"></script>
+  <script src="../js-file/transfers.js"></script>
 </body>
+
 </html>

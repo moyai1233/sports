@@ -1,4 +1,5 @@
-:root {
+body:not(.sports-home),
+.home-dashboard {
   --bg: #f4f6f9;
   --card: #ffffff;
   --line: #dfe5ee;
@@ -12,25 +13,26 @@
   --lose: #dc2626;
 }
 
-* {
+:where(body:not(.sports-home), .home-dashboard) * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
+body:not(.sports-home),
+.home-dashboard {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.45;
 }
 
-a {
+:where(body:not(.sports-home), .home-dashboard) a {
   color: inherit;
   text-decoration: none;
 }
 
-button, input, select {
+:where(body:not(.sports-home), .home-dashboard) :is(button, input, select) {
   font-family: inherit;
 }
 
@@ -156,6 +158,11 @@ button, input, select {
   grid-template-columns: 220px minmax(0, 1fr) 320px;
   gap: 16px;
   align-items: start;
+}
+
+.home-dashboard .layout {
+  max-width: none;
+  padding-inline: 0;
 }
 
 .panel {

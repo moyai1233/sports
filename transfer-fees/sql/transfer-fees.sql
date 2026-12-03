@@ -1,8 +1,8 @@
--- 이적료 검색에 사용하는 EPL 7개 구단 이적 기록과 관련 선수 정보입니다.
+-- EPL 7개 구단의 이적 기록과 비교용 선수 13명의 해외 구단 간 이적 기록입니다.
 -- 선수명에 포함된 악센트 등 유니코드 문자를 읽을 수 있도록 설정합니다.
 SET NAMES utf8mb4;
-CREATE DATABASE IF NOT EXISTS sports_db CHARACTER SET utf8mb4;
-USE sports_db;
+CREATE DATABASE IF NOT EXISTS `002` CHARACTER SET utf8mb4;
+USE `002`;
 
 -- 선수마다 한 행을 저장합니다. 생년월일을 모르면 NULL입니다.
 CREATE TABLE IF NOT EXISTS transfer_fee_players (
@@ -12,7 +12,11 @@ CREATE TABLE IF NOT EXISTS transfer_fee_players (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 -- 이적마다 한 행을 저장합니다. 같은 선수의 여러 이적은 id로 구분합니다.
--- 이적료가 미공개면 NULL, 기록된 금액이 0유로면 0을 저장합니다.
+-- 이적료 단위는 유로입니다. 원본의 빈 금액은 NULL이고, 0에는 자유계약과 임대 복귀 등도 포함됩니다.
+-- 유상 임대는 임대 시작 행에 기본 임대료를 기록합니다.
+-- 연봉, 조건부 보너스, 별도 완전 이적료는 기본 임대료에 더하지 않습니다.
+-- 일부 이적료는 추정 금액입니다.
+-- 보강한 임대의 금액을 확인하지 못했으면 NULL, 임대 복귀와 확인된 자유계약은 0으로 기록합니다.
 CREATE TABLE IF NOT EXISTS transfer_fee_records (
     id INT UNSIGNED PRIMARY KEY,
     player_id INT UNSIGNED NOT NULL,
@@ -852,7 +856,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (132, 388165, 'Yoane Wissa', '2025-09-01', 'Brentford', 'Newcastle', 57700000.000),
 (133, 396638, 'Manor Solomon', '2025-09-01', 'Tottenham', 'Villarreal', 0.000),
 (134, 401173, 'Jadon Sancho', '2025-09-01', 'Man Utd', 'Aston Villa', 0.000),
-(135, 425918, 'Jakub Kiwior', '2025-09-01', 'Arsenal', 'Porto', 0.000),
+(135, 425918, 'Jakub Kiwior', '2025-09-01', 'Arsenal', 'Porto', 2000000.000),
 (136, 487969, 'Randal Kolo Muani', '2025-09-01', 'PSG', 'Tottenham', 0.000),
 (137, 503883, 'Senne Lammens', '2025-09-01', 'Royal Antwerp', 'Man Utd', 21000000.000),
 (138, 537382, 'Bryan Gil', '2025-09-01', 'Tottenham', 'Girona', 6000000.000),
@@ -1038,7 +1042,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (316, 386047, 'Axel Disasi', '2025-02-03', 'Chelsea', 'Aston Villa', 0.000),
 (317, 462250, 'João Félix', '2025-02-03', 'Chelsea', 'AC Milan', 0.000),
 (318, 466805, 'Nico González', '2025-02-03', 'Porto', 'Man City', 60000000.000),
-(319, 480116, 'Lloyd Kelly', '2025-02-03', 'Newcastle', 'Juventus', 0.000),
+(319, 480116, 'Lloyd Kelly', '2025-02-03', 'Newcastle', 'Juventus', 3000000.000),
 (320, 659459, 'Carney Chukwuemeka', '2025-02-03', 'Chelsea', 'Dortmund', 0.000),
 (321, 746833, 'Caleb Wiley', '2025-02-03', 'Chelsea', 'Watford', 0.000),
 (322, 801734, 'Mathys Tel', '2025-02-03', 'Bayern Munich', 'Tottenham', 0.000),
@@ -1055,7 +1059,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (333, 1004327, 'Min-hyeok Yang', '2025-01-29', 'Tottenham', 'QPR', 0.000),
 (334, 787232, 'David Datro Fofana', '2025-01-28', 'Göztepe', 'Chelsea', 0.000),
 (335, 1121298, 'Juma Bah', '2025-01-28', 'Man City', 'Lens', 0.000),
-(336, 805714, 'Renato Veiga', '2025-01-27', 'Chelsea', 'Juventus', 0.000),
+(336, 805714, 'Renato Veiga', '2025-01-27', 'Chelsea', 'Juventus', 3800000.000),
 (337, 1121298, 'Juma Bah', '2025-01-27', 'Real Valladolid', 'Man City', 6000000.000),
 (338, 602105, 'Antony', '2025-01-25', 'Man Utd', 'Real Betis', 0.000),
 (339, 95424, 'Kyle Walker', '2025-01-24', 'Man City', 'AC Milan', 0.000),
@@ -1357,7 +1361,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (631, 568177, 'Cole Palmer', '2023-09-01', 'Man City', 'Chelsea', 47000000.000),
 (632, 583199, 'James McAtee', '2023-09-01', 'Man City', 'Sheff Utd', 0.000),
 (633, 601883, 'Matheus Nunes', '2023-09-01', 'Wolves', 'Man City', 62000000.000),
-(634, 655006, 'Diego Moreira', '2023-09-01', 'Chelsea', 'Lyon', 0.000),
+(634, 655006, 'Diego Moreira', '2023-09-01', 'Chelsea', 'Lyon', 2800000.000),
 (635, 811778, 'Álvaro Carreras', '2023-09-01', 'Man Utd', 'Granada CF', 0.000),
 (636, 182618, 'Tiemoué Bakayoko', '2023-08-31', 'Chelsea', 'FC Lorient', 0.000),
 (637, 258919, 'Dean Henderson', '2023-08-31', 'Man Utd', 'Crystal Palace', 17500000.000),
@@ -1365,7 +1369,8 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (639, 548470, 'Teden Mengi', '2023-08-31', 'Man Utd', 'Luton', NULL),
 (640, 614811, 'Joe White', '2023-08-31', 'Newcastle', 'Crewe Alexandra', 0.000),
 (641, 670883, 'Dane Scarlett', '2023-08-31', 'Tottenham', 'Ipswich', 0.000),
-(642, 96341, 'Romelu Lukaku', '2023-08-30', 'Chelsea', 'Roma', 0.000),
+-- 임대료는 추정 금액입니다.
+(642, 96341, 'Romelu Lukaku', '2023-08-31', 'Chelsea', 'Roma', 5800000.000),
 (643, 483348, 'Djed Spence', '2023-08-30', 'Tottenham', 'Leeds', 0.000),
 (644, 503770, 'Folarin Balogun', '2023-08-30', 'Arsenal', 'Monaco', 30000000.000),
 (645, 300716, 'Kieran Tierney', '2023-08-27', 'Arsenal', 'Real Sociedad', 0.000),
@@ -1607,10 +1612,10 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (879, 281404, 'Kenedy', '2022-09-01', 'Chelsea', 'Real Valladolid', 500000.000),
 (880, 284730, 'Manuel Akanji', '2022-09-01', 'Dortmund', 'Man City', 20000000.000),
 (881, 285845, 'Ainsley Maitland-Niles', '2022-09-01', 'Arsenal', 'Southampton', 0.000),
-(882, 334526, 'Denis Zakaria', '2022-09-01', 'Juventus', 'Chelsea', 0.000),
+(882, 334526, 'Denis Zakaria', '2022-09-01', 'Juventus', 'Chelsea', 3000000.000),
 (883, 344830, 'Tahith Chong', '2022-09-01', 'Man Utd', 'Birmingham', 1750000.000),
 (884, 345654, 'Marlos Moreno', '2022-09-01', 'Man City', 'Troyes', NULL),
-(885, 362842, 'Arthur Melo', '2022-09-01', 'Juventus', 'Liverpool', 0.000),
+(885, 362842, 'Arthur Melo', '2022-09-01', 'Juventus', 'Liverpool', 4500000.000),
 (886, 392771, 'Ethan Ampadu', '2022-09-01', 'Chelsea', 'Spezia Calcio', 0.000),
 (887, 423744, 'Billy Gilmour', '2022-09-01', 'Chelsea', 'Brighton', 8300000.000),
 (888, 484387, 'Matty Longstaff', '2022-09-01', 'Newcastle', 'Colchester Utd.', 0.000),
@@ -1704,7 +1709,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (976, 85941, 'Stefan Ortega', '2022-07-01', 'Arm. Bielefeld', 'Man City', 0.000),
 (977, 86202, 'Antonio Rüdiger', '2022-07-01', 'Chelsea', 'Real Madrid', 0.000),
 (978, 93720, 'Alexandre Lacazette', '2022-07-01', 'Arsenal', 'Lyon', 0.000),
-(979, 96341, 'Romelu Lukaku', '2022-07-01', 'Chelsea', 'Inter', 0.000),
+(979, 96341, 'Romelu Lukaku', '2022-06-29', 'Chelsea', 'Inter', 7860000.000),
 (980, 165793, 'Takumi Minamino', '2022-07-01', 'Liverpool', 'Monaco', 15000000.000),
 (981, 192080, 'Nick Pope', '2022-07-01', 'Burnley', 'Newcastle', 11500000.000),
 (982, 200512, 'Sadio Mané', '2022-07-01', 'Liverpool', 'Bayern Munich', 32000000.000),
@@ -1817,8 +1822,9 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1087, 354362, 'Rodrigo Bentancur', '2022-01-31', 'Juventus', 'Tottenham', 19000000.000),
 (1088, 371814, 'Nathaniel Phillips', '2022-01-31', 'Liverpool', 'Bournemouth', 0.000),
 (1089, 389253, 'Auston Trusty', '2022-01-31', 'Colorado', 'Arsenal', 1800000.000),
-(1090, 431755, 'Dejan Kulusevski', '2022-01-31', 'Juventus', 'Tottenham', 0.000),
-(1091, 450936, 'Tanguy Ndombélé', '2022-01-31', 'Tottenham', 'Lyon', 0.000),
+-- 이 임대료는 두 시즌에 걸쳐 나누어 내는 금액의 합계입니다.
+(1090, 431755, 'Dejan Kulusevski', '2022-01-31', 'Juventus', 'Tottenham', 10000000.000),
+(1091, 450936, 'Tanguy Ndombélé', '2022-01-31', 'Tottenham', 'Lyon', 1420000.000),
 (1092, 484387, 'Matty Longstaff', '2022-01-31', 'Newcastle', 'Mansfield Town', 0.000),
 (1093, 503680, 'Neco Williams', '2022-01-31', 'Liverpool', 'Fulham', 0.000),
 (1094, 537382, 'Bryan Gil', '2022-01-31', 'Tottenham', 'Valencia', 0.000),
@@ -1849,7 +1855,8 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1119, 205757, 'Dejan Iliev', '2021-12-31', 'SKF Sered', 'Arsenal', 0.000),
 (1120, 282823, 'Alfie Whiteman', '2021-12-31', 'Degerfors', 'Tottenham', 0.000),
 (1121, 484387, 'Matty Longstaff', '2021-12-31', 'Aberdeen FC', 'Newcastle', 0.000),
-(1122, 8198, 'Cristiano Ronaldo', '2021-08-31', 'Juventus', 'Man Utd', 17000000.000),
+-- 기본 이적료 1,500만 유로에 조건부 보너스는 포함되지 않습니다.
+(1122, 8198, 'Cristiano Ronaldo', '2021-08-31', 'Juventus', 'Man Utd', 15000000.000),
 (1123, 127032, 'Serge Aurier', '2021-08-31', 'Tottenham', 'Without Club', NULL),
 (1124, 148928, 'Saúl Ñíguez', '2021-08-31', 'Atlético', 'Chelsea', 0.000),
 (1125, 191217, 'Héctor Bellerín', '2021-08-31', 'Arsenal', 'Real Betis', 0.000),
@@ -1883,10 +1890,10 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1153, 245893, 'Matt Miazga', '2021-08-20', 'Chelsea', 'Alavés', 0.000),
 (1154, 316264, 'Martin Ødegaard', '2021-08-20', 'Real Madrid', 'Arsenal', 35000000.000),
 (1155, 427568, 'Aaron Ramsdale', '2021-08-20', 'Sheff Utd', 'Arsenal', 28000000.000),
-(1156, 181778, 'Emerson', '2021-08-19', 'Chelsea', 'Lyon', 0.000),
+(1156, 181778, 'Emerson', '2021-08-19', 'Chelsea', 'Lyon', 500000.000),
 (1157, 355816, 'Ko Itakura', '2021-08-19', 'Man City', 'FC Schalke 04', 0.000),
 (1158, 399997, 'Daniel Arzani', '2021-08-19', 'Man City', 'Lommel SK', 0.000),
-(1159, 179184, 'Michy Batshuayi', '2021-08-18', 'Chelsea', 'Besiktas', 0.000),
+(1159, 179184, 'Michy Batshuayi', '2021-08-18', 'Chelsea', 'Besiktas', 150000.000),
 (1160, 281404, 'Kenedy', '2021-08-18', 'Chelsea', 'Flamengo', 0.000),
 (1161, 331726, 'Tammy Abraham', '2021-08-17', 'Chelsea', 'Roma', 41000000.000),
 (1162, 257097, 'Ben Davies', '2021-08-16', 'Liverpool', 'Sheff Utd', 0.000),
@@ -2072,7 +2079,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1340, 245893, 'Matt Miazga', '2020-10-03', 'Chelsea', 'RSC Anderlecht', 0.000),
 (1341, 203394, 'Andreas Pereira', '2020-10-02', 'Man Utd', 'Lazio', 0.000),
 (1342, 256773, 'Dan Barlaser', '2020-10-02', 'Newcastle', 'Rotherham', 780000.000),
-(1343, 525287, 'Carlos Vinícius', '2020-10-02', 'Benfica', 'Tottenham', 0.000),
+(1343, 525287, 'Carlos Vinícius', '2020-10-02', 'Benfica', 'Tottenham', 3000000.000),
 (1344, 131978, 'Ross Barkley', '2020-09-30', 'Chelsea', 'Aston Villa', 0.000),
 (1345, 54781, 'Nicolás Otamendi', '2020-09-29', 'Man City', 'Benfica', 15000000.000),
 (1346, 258004, 'Rúben Dias', '2020-09-29', 'Benfica', 'Man City', 71600000.000),
@@ -2226,7 +2233,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1492, 245537, 'Nabil Bentaleb', '2020-01-21', 'FC Schalke 04', 'Newcastle', 0.000),
 (1493, 14086, 'Ashley Young', '2020-01-17', 'Man Utd', 'Inter', 1700000.000),
 (1494, 559794, 'Jack Clarke', '2020-01-16', 'Tottenham', 'QPR', 0.000),
-(1495, 337800, 'Gedson Fernandes', '2020-01-15', 'Benfica', 'Tottenham', 0.000),
+(1495, 337800, 'Gedson Fernandes', '2020-01-15', 'Benfica', 'Tottenham', 4500000.000),
 (1496, 205757, 'Dejan Iliev', '2020-01-14', 'Arsenal', 'Jagiellonia', 0.000),
 (1497, 505652, 'Slobodan Tedic', '2020-01-14', 'Man City', 'Cukaricki', 0.000),
 (1498, 371814, 'Nathaniel Phillips', '2020-01-13', 'Liverpool', 'VfB Stuttgart', 0.000),
@@ -2248,7 +2255,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1514, 371814, 'Nathaniel Phillips', '2019-12-31', 'VfB Stuttgart', 'Liverpool', 0.000),
 (1515, 385271, 'Allan', '2019-12-31', 'Fluminense', 'Liverpool', 0.000),
 (1516, 54906, 'Matteo Darmian', '2019-09-02', 'Man Utd', 'Parma', 2480000.000),
-(1517, 55735, 'Henrikh Mkhitaryan', '2019-09-02', 'Arsenal', 'Roma', 0.000),
+(1517, 55735, 'Henrikh Mkhitaryan', '2019-09-02', 'Arsenal', 'Roma', 3000000.000),
 (1518, 160438, 'Mohamed Elneny', '2019-09-02', 'Arsenal', 'Besiktas', 0.000),
 (1519, 224884, 'Abdul Rahman Baba', '2019-09-02', 'Chelsea', 'RCD Mallorca', 0.000),
 (1520, 258879, 'Cameron Borthwick-Jackson', '2019-09-02', 'Man Utd', 'Tranmere Rovers', 0.000),
@@ -2257,7 +2264,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1523, 281404, 'Kenedy', '2019-09-02', 'Chelsea', 'Getafe', 0.000),
 (1524, 176485, 'Lucas Piazón', '2019-09-01', 'Chelsea', 'Rio Ave', 0.000),
 (1525, 182618, 'Tiemoué Bakayoko', '2019-08-31', 'Chelsea', 'Monaco', 0.000),
-(1526, 103427, 'Chris Smalling', '2019-08-30', 'Man Utd', 'Roma', 0.000),
+(1526, 103427, 'Chris Smalling', '2019-08-30', 'Man Utd', 'Roma', 3000000.000),
 (1527, 426666, 'Ryotaro Meshino', '2019-08-30', 'Man City', 'Heart of Midl.', 0.000),
 (1528, 40433, 'Alexis Sánchez', '2019-08-29', 'Man Utd', 'Inter', 0.000),
 (1529, 173859, 'Davide Zappacosta', '2019-08-21', 'Chelsea', 'Roma', 0.000),
@@ -2281,6 +2288,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (1547, 553875, 'Pedro Porro', '2019-08-08', 'Girona', 'Man City', 12000000.000),
 (1548, 67063, 'Danny Welbeck', '2019-08-07', 'Arsenal', 'Watford', 0.000),
 (1549, 145707, 'Danilo', '2019-08-07', 'Man City', 'Juventus', 37000000.000),
+-- 다닐루 영입은 별도 계약입니다.
 (1550, 182712, 'João Cancelo', '2019-08-07', 'Juventus', 'Man City', 65000000.000),
 (1551, 371814, 'Nathaniel Phillips', '2019-08-07', 'Liverpool', 'VfB Stuttgart', 0.000),
 (1552, 279455, 'Harry Wilson', '2019-08-06', 'Liverpool', 'Bournemouth', 0.000),
@@ -2777,7 +2785,8 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2037, 45146, 'Mario Balotelli', '2016-08-31', 'Liverpool', 'OGC Nice', 0.000),
 (2038, 46001, 'Moussa Sissoko', '2016-08-31', 'Newcastle', 'Tottenham', 35000000.000),
 (2039, 90681, 'Eliaquim Mangala', '2016-08-31', 'Man City', 'Valencia', 0.000),
-(2040, 91970, 'Juan Cuadrado', '2016-08-31', 'Chelsea', 'Juventus', 0.000),
+-- 이듬해 완전 이적해 2016/17시즌 임대료만 기록했습니다.
+(2040, 91970, 'Juan Cuadrado', '2016-08-31', 'Chelsea', 'Juventus', 5000000.000),
 (2041, 112515, 'Marcos Alonso', '2016-08-31', 'Fiorentina', 'Chelsea', 23000000.000),
 (2042, 128220, 'Luis Alberto', '2016-08-31', 'Liverpool', 'Lazio', 7600000.000),
 (2043, 131708, 'Kenneth Omeruo', '2016-08-31', 'Chelsea', 'Alanyaspor', 0.000),
@@ -2821,7 +2830,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2081, 345654, 'Marlos Moreno', '2016-08-05', 'Atl. Nacional', 'Man City', 5500000.000),
 (2082, 184892, 'Florian Thauvin', '2016-08-04', 'Newcastle', 'Marseille', 0.000),
 (2083, 200777, 'Alex Pritchard', '2016-08-04', 'Tottenham', 'Norwich', 9400000.000),
-(2084, 45314, 'Federico Fazio', '2016-08-03', 'Tottenham', 'AS Roma', 0.000),
+(2084, 45314, 'Federico Fazio', '2016-08-03', 'Tottenham', 'AS Roma', 1200000.000),
 (2085, 192565, 'Leroy Sané', '2016-08-02', 'FC Schalke 04', 'Man City', 52000000.000),
 (2086, 224884, 'Abdul Rahman Baba', '2016-08-02', 'Chelsea', 'FC Schalke 04', 0.000),
 (2087, 51452, 'Joe Allen', '2016-07-25', 'Liverpool', 'Stoke City', 15500000.000),
@@ -2967,14 +2976,14 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2225, 224884, 'Abdul Rahman Baba', '2015-08-16', 'Augsburg', 'Chelsea', 26000000.000),
 (2226, 241119, 'Clinton N''Jie', '2015-08-15', 'Olympique Lyon', 'Tottenham', 14100000.000),
 (2227, 177476, 'Nathan Aké', '2015-08-14', 'Chelsea', 'Watford', 0.000),
-(2228, 28396, 'Edin Dzeko', '2015-08-12', 'Man City', 'Roma', 0.000),
+(2228, 28396, 'Edin Dzeko', '2015-08-12', 'Man City', 'Roma', 4000000.000),
 (2229, 66100, 'Oriol Romeu', '2015-08-12', 'Chelsea', 'Southampton', 7000000.000),
 (2230, 111873, 'Emiliano Martínez', '2015-08-11', 'Arsenal', 'Wolves', 0.000),
 (2231, 186863, 'Cristian Cuevas', '2015-08-10', 'Chelsea', 'Sint-Truiden', 0.000),
 (2232, 159471, 'Serge Gnabry', '2015-08-07', 'Arsenal', 'West Brom', 0.000),
 (2233, 45320, 'Ángel Di María', '2015-08-06', 'Man Utd', 'PSG', 63000000.000),
 (2234, 140191, 'Ryan Fredericks', '2015-08-06', 'Tottenham', 'Bristol City', 250000.000),
-(2235, 148455, 'Mohamed Salah', '2015-08-06', 'Chelsea', 'Roma', 0.000),
+(2235, 148455, 'Mohamed Salah', '2015-08-06', 'Chelsea', 'Roma', 5000000.000),
 (2236, 251664, 'Ivan Toney', '2015-08-06', 'Northampton', 'Newcastle', 360000.000),
 (2237, 197642, 'Chuba Akpom', '2015-08-04', 'Arsenal', 'Hull City', 0.000),
 (2238, 236510, 'Sheyi Ojo', '2015-08-04', 'Liverpool', 'Wolves', 0.000),
@@ -3078,7 +3087,8 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2336, 91970, 'Juan Cuadrado', '2015-02-02', 'Fiorentina', 'Chelsea', 31000000.000),
 (2337, 141660, 'Jesse Lingard', '2015-02-02', 'Man Utd', 'Derby', 0.000),
 (2338, 145988, 'Wilfried Zaha', '2015-02-02', 'Man Utd', 'Crystal Palace', 3800000.000),
-(2339, 148455, 'Mohamed Salah', '2015-02-02', 'Chelsea', 'Fiorentina', 0.000),
+-- 최초 6개월 임대의 금액 미확인. 다음 시즌 연장 옵션에 책정된 금액은 합산하지 않습니다.
+(2339, 148455, 'Mohamed Salah', '2015-02-02', 'Chelsea', 'Fiorentina', NULL),
 (2340, 183321, 'Kevin Mbabu', '2015-02-02', 'Newcastle', 'Rangers', 0.000),
 (2341, 207929, 'Dele Alli', '2015-02-02', 'MK Dons', 'Tottenham', 6630000.000),
 (2342, 145988, 'Wilfried Zaha', '2015-02-01', 'Crystal Palace', 'Man Utd', 0.000),
@@ -3252,7 +3262,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2508, 28285, 'Dani Pacheco', '2013-09-02', 'Liverpool', 'AD Alcorcón', 0.000),
 (2509, 47713, 'Mamadou Sakho', '2013-09-02', 'Paris SG', 'Liverpool', 19000000.000),
 (2510, 59866, 'Victor Moses', '2013-09-02', 'Chelsea', 'Liverpool', 0.000),
-(2511, 96341, 'Romelu Lukaku', '2013-09-02', 'Chelsea', 'Everton', 0.000),
+(2511, 96341, 'Romelu Lukaku', '2013-09-02', 'Chelsea', 'Everton', 3500000.000),
 (2512, 69633, 'Christian Eriksen', '2013-08-30', 'Ajax', 'Tottenham', 14150000.000),
 (2513, 111630, 'Erik Lamela', '2013-08-30', 'Roma', 'Tottenham', 30000000.000),
 (2514, 123261, 'Vlad Chiricheș', '2013-08-30', 'Steaua Bucharest', 'Tottenham', 9500000.000),
@@ -3366,10 +3376,11 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2620, 189740, 'Ángelo Henríquez', '2012-08-15', 'U. de Chile', 'Man Utd', 5500000.000),
 (2621, 129688, 'Ryo Miyaichi', '2012-08-13', 'Arsenal', 'Wigan', 0.000),
 (2622, 51452, 'Joe Allen', '2012-08-10', 'Swansea', 'Liverpool', 19000000.000),
-(2623, 96341, 'Romelu Lukaku', '2012-08-10', 'Chelsea', 'West Brom', 0.000),
+-- 임대료 미공개
+(2623, 96341, 'Romelu Lukaku', '2012-08-10', 'Chelsea', 'West Brom', NULL),
 (2624, 140191, 'Ryan Fredericks', '2012-08-10', 'Tottenham', 'Brentford', 0.000),
 (2625, 15799, 'Santi Cazorla', '2012-08-07', 'Málaga CF', 'Arsenal', 19000000.000),
-(2626, 88755, 'Kevin De Bruyne', '2012-08-02', 'Chelsea', 'Werder Bremen', 0.000),
+(2626, 88755, 'Kevin De Bruyne', '2012-08-02', 'Chelsea', 'Werder Bremen', 450000.000),
 (2627, 102226, 'Thorgan Hazard', '2012-07-24', 'Lens', 'Chelsea', 500000.000),
 (2628, 43250, 'Jan Vertonghen', '2012-07-12', 'Ajax', 'Tottenham', 12500000.000),
 (2629, 52570, 'Fraser Forster', '2012-07-05', 'Newcastle', 'Celtic', 2500000.000),
@@ -3448,7 +3459,8 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2702, 143424, 'Alex Oxlade-Chamberlain', '2011-08-08', 'Southampton', 'Arsenal', 13800000.000),
 (2703, 66100, 'Oriol Romeu', '2011-08-04', 'Barcelona B', 'Chelsea', 4600000.000),
 (2704, 110864, 'Sam Johnstone', '2011-08-01', 'Oldham Athletic', 'Man Utd', 0.000),
-(2705, 108390, 'Thibaut Courtois', '2011-07-27', 'Chelsea', 'Atlético', 0.000),
+-- 같은 구단에서 임대를 연장한 기간은 별도 이적으로 중복 집계하지 않습니다.
+(2705, 108390, 'Thibaut Courtois', '2011-07-27', 'Chelsea', 'Atlético', 1200000.000),
 (2706, 108390, 'Thibaut Courtois', '2011-07-26', 'Genk', 'Chelsea', 8950000.000),
 (2707, 110864, 'Sam Johnstone', '2011-07-26', 'Man Utd', 'Oldham Athletic', 0.000),
 (2708, 57071, 'Péter Gulácsi', '2011-07-19', 'Liverpool', 'Hull City', 0.000),
@@ -3469,7 +3481,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2723, 111036, 'Mehdi Abeid', '2011-07-01', 'RC Lens B', 'Newcastle', 0.000),
 (2724, 111433, 'Frédéric Veseli', '2011-07-01', 'Man City U18', 'Man City', NULL),
 (2725, 128909, 'Jack Robinson', '2011-07-01', 'Liverpool Res.', 'Liverpool', NULL),
-(2726, 153427, 'Bebé', '2011-07-01', 'Man Utd', 'Besiktas', 0.000),
+(2726, 153427, 'Bebé', '2011-07-01', 'Man Utd', 'Besiktas', 1000000.000),
 (2727, 200777, 'Alex Pritchard', '2011-07-01', 'Spurs U18', 'Tottenham', NULL),
 (2728, 55687, 'Ritchie De Laet', '2011-06-30', 'Portsmouth', 'Man Utd', 0.000),
 (2729, 61887, 'Federico Macheda', '2011-06-30', 'Sampdoria', 'Man Utd', 0.000),
@@ -3595,7 +3607,7 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2847, 3333, 'James Milner', '2008-08-29', 'Newcastle', 'Aston Villa', 15000000.000),
 (2848, 38746, 'Tomas Pekhart', '2008-08-26', 'Tottenham', 'Southampton', 0.000),
 (2849, 14555, 'Scott Carson', '2008-07-18', 'Liverpool', 'West Brom', 4000000.000),
-(2850, 27992, 'Luka Modrić', '2008-07-01', 'Dinamo Zagreb', 'Tottenham', 22500000.000),
+(2850, 27992, 'Luka Modrić', '2008-07-01', 'Dinamo Zagreb', 'Tottenham', 21000000.000),
 (2851, 33027, 'Tim Krul', '2008-07-01', 'Newcastle Res.', 'Newcastle', NULL),
 (2852, 34130, 'Tom Heaton', '2008-07-01', 'Man Utd', 'Cardiff', 0.000),
 (2853, 38746, 'Tomas Pekhart', '2008-07-01', 'Tottenham Res.', 'Tottenham', NULL),
@@ -3645,6 +3657,60 @@ INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, fro
 (2897, 14555, 'Scott Carson', '2005-01-21', 'Leeds', 'Liverpool', 1400000.000),
 (2898, 3333, 'James Milner', '2004-07-02', 'Leeds', 'Newcastle', 7400000.000),
 (2899, 34130, 'Tom Heaton', '2004-07-01', 'Man Utd U18', 'Man Utd', NULL),
-(2900, 8198, 'Cristiano Ronaldo', '2003-08-12', 'Sporting', 'Man Utd', 19000000.000);
+(2900, 8198, 'Cristiano Ronaldo', '2003-08-12', 'Sporting', 'Man Utd', 17500000.000);
+
+-- 기존 검색 결과의 id를 유지하기 위해 새로 확인한 성인 구단 간 이동에 2901번부터 부여했습니다.
+-- 같은 구단 내 승격과 재계약은 제외합니다. Without Club은 계약 종료 후 소속이 없는 기간입니다.
+INSERT INTO transfer_fee_records (id, player_id, player_name, transfer_date, from_club_name, to_club_name, transfer_fee) VALUES
+-- 호날두의 기본 이적료에는 연대기여금과 부대비용이 포함되지 않습니다.
+(2901, 8198, 'Cristiano Ronaldo', '2018-07-10', 'Real Madrid', 'Juventus', 100000000.000),
+-- 알나스르 자유계약은 선수 등록일인 1월 1일로 기록했습니다.
+(2902, 8198, 'Cristiano Ronaldo', '2023-01-01', 'Without Club', 'Al-Nassr', 0.000),
+-- 손흥민의 이적료는 추정 금액입니다.
+(2903, 91845, 'Heung-min Son', '2013-07-01', 'Hamburg', 'Leverkusen', 12500000.000),
+(2904, 148455, 'Mohamed Salah', '2012-07-01', 'El Mokawloon', 'Basel', 2500000.000),
+(2905, 148455, 'Mohamed Salah', '2026-08-06', 'Without Club', 'Trabzonspor', 0.000),
+-- 루카쿠의 기본 이적료 600만 유로는 추정 금액입니다.
+(2906, 96341, 'Romelu Lukaku', '2026-08-12', 'Napoli', 'Fenerbahce', 6000000.000),
+-- 모드리치. 디나모 자그레브 소속 당시 두 차례의 임대 및 복귀
+(2907, 27992, 'Luka Modrić', '2003-07-29', 'Dinamo Zagreb', 'Zrinjski Mostar', NULL),
+(2908, 27992, 'Luka Modrić', '2004-06-30', 'Zrinjski Mostar', 'Dinamo Zagreb', 0.000),
+(2909, 27992, 'Luka Modrić', '2004-07-13', 'Dinamo Zagreb', 'Inter Zapresic', NULL),
+(2910, 27992, 'Luka Modrić', '2005-01-12', 'Inter Zapresic', 'Dinamo Zagreb', 0.000),
+(2911, 27992, 'Luka Modrić', '2025-07-14', 'Real Madrid', 'AC Milan', 0.000),
+-- 에릭센. 계약 해지와 이후의 자유계약 입단은 각각 해당 날짜에 기록합니다.
+(2912, 69633, 'Christian Eriksen', '2021-12-17', 'Inter', 'Without Club', NULL),
+(2913, 69633, 'Christian Eriksen', '2022-01-31', 'Without Club', 'Brentford', 0.000),
+(2914, 69633, 'Christian Eriksen', '2025-09-10', 'Without Club', 'Wolfsburg', 0.000),
+(2915, 69633, 'Christian Eriksen', '2026-09-23', 'Wolfsburg', 'Without Club', NULL),
+(2916, 122153, 'Paul Pogba', '2012-08-04', 'Man Utd', 'Juventus', 0.000),
+(2917, 122153, 'Paul Pogba', '2024-11-30', 'Juventus', 'Without Club', NULL),
+(2918, 122153, 'Paul Pogba', '2025-06-28', 'Without Club', 'Monaco', 0.000),
+(2919, 122153, 'Paul Pogba', '2026-08-19', 'Monaco', 'Without Club', NULL),
+(2920, 95424, 'Kyle Walker', '2008-11-13', 'Sheff Utd', 'Northampton', NULL),
+(2921, 95424, 'Kyle Walker', '2009-01-01', 'Northampton', 'Sheff Utd', 0.000),
+-- 트리피어. 계약 구단명 Man City를 사용합니다. 반즐리 임대는 서로 다른 두 계약입니다.
+(2922, 95810, 'Kieran Trippier', '2010-02-09', 'Man City', 'Barnsley', NULL),
+(2923, 95810, 'Kieran Trippier', '2010-03-07', 'Barnsley', 'Man City', 0.000),
+(2924, 95810, 'Kieran Trippier', '2010-08-07', 'Man City', 'Barnsley', NULL),
+(2925, 95810, 'Kieran Trippier', '2011-05-31', 'Barnsley', 'Man City', 0.000),
+(2926, 95810, 'Kieran Trippier', '2011-07-26', 'Man City', 'Burnley', NULL),
+(2927, 95810, 'Kieran Trippier', '2012-01-03', 'Burnley', 'Man City', 0.000),
+-- 번리 완전 이적료 미공개
+(2928, 95810, 'Kieran Trippier', '2012-01-04', 'Man City', 'Burnley', NULL),
+-- 칸셀루. 발렌시아와 바르셀로나의 임대와 완전 영입은 서로 다른 거래입니다.
+(2929, 182712, 'João Cancelo', '2014-08-20', 'Benfica', 'Valencia', NULL),
+(2930, 182712, 'João Cancelo', '2015-06-30', 'Valencia', 'Benfica', 0.000),
+(2931, 182712, 'João Cancelo', '2015-07-01', 'Benfica', 'Valencia', 15000000.000),
+(2932, 182712, 'João Cancelo', '2017-08-22', 'Valencia', 'Inter', NULL),
+(2933, 182712, 'João Cancelo', '2018-06-30', 'Inter', 'Valencia', 0.000),
+(2934, 182712, 'João Cancelo', '2018-07-01', 'Valencia', 'Juventus', 40400000.000),
+-- 2026년 1월 임대료 미공개
+(2935, 182712, 'João Cancelo', '2026-01-13', 'Al-Hilal', 'Barcelona', NULL),
+(2936, 182712, 'João Cancelo', '2026-06-30', 'Barcelona', 'Al-Hilal', 0.000),
+(2937, 182712, 'João Cancelo', '2026-08-20', 'Al-Hilal', 'Barcelona', 0.000),
+-- 판데이크의 두 이적료는 추정 금액입니다.
+(2938, 139208, 'Virgil van Dijk', '2013-07-01', 'FC Groningen', 'Celtic', 2750000.000),
+(2939, 139208, 'Virgil van Dijk', '2015-09-01', 'Celtic', 'Southampton', 15700000.000);
 
 COMMIT;

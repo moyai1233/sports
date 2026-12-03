@@ -12,7 +12,7 @@ const filterTextEl = document.getElementById("active-filter-text");
 
 async function loadSquads() {
   try {
-    const res = await fetch("./squads_2024.json");
+    const res = await fetch("../json/squads_2024.json");
     if (!res.ok) throw new Error("squads_2024.json을 불러오지 못했습니다.");
     const data = await res.json();
 

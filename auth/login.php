@@ -24,10 +24,15 @@ unset($_SESSION['old_user_id']);
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>로그인</title>
-  <link rel="stylesheet" href="../css/sports.css">
+  <link rel="stylesheet" href="../sports.css">
   <link rel="stylesheet" href="./css/auth.css">
 </head>
 <body>
+  <?php
+  $menuPrefix = '../';
+  $currentPage = 'auth/login.php';
+  require __DIR__ . '/../menu.php';
+  ?>
   <main class="page">
     <h1>로그인</h1>
 

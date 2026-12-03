@@ -2,6 +2,7 @@
     --background: #f3f7fe;
     --text: #44536B;
     --heading: #94BAFF;
+    --heading-background: #44536B;
     --selected: #bce7be;
     --hover: #CFE6D0;
 }
@@ -10,10 +11,14 @@
     box-sizing: border-box;
 }
 
-body {
-    max-width: 70rem;
+body,
+body.api-page {
     margin: 0 auto;
-    padding: clamp(1rem, 4vw, 3rem);
+    padding-block: clamp(1rem, 4vw, 3rem);
+    padding-inline: clamp(0.625rem, 1.5vw, 1.5rem);
+}
+
+body {
     background: var(--background);
     color: var(--text);
     font: 1rem/1.6 system-ui, sans-serif;
@@ -35,6 +40,18 @@ body {
     color: inherit;
     font-weight: 650;
     text-decoration: none;
+}
+
+.api-page .epl-wrap,
+.api-page>.epl-card,
+.api-page .container,
+.api-page .topbar-inner {
+    max-width: none;
+}
+
+.api-page .container,
+.api-page .topbar-inner {
+    padding-inline: 0;
 }
 
 .home-header {
@@ -71,12 +88,16 @@ body {
 .page h1 {
     margin: 0;
     padding: clamp(1rem, 3vw, 2rem);
-    background: var(--text);
+    background: var(--heading-background);
     color: var(--heading);
     border-radius: 1.5rem;
     font-size: clamp(1.75rem, 4vw, 2.5rem);
     line-height: 1.15;
     letter-spacing: -0.04em;
+}
+
+.api-page-title {
+    margin-bottom: clamp(1rem, 3vw, 2rem);
 }
 
 .page h2 {

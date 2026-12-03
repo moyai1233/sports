@@ -12,6 +12,11 @@ $loggedIn = isset($_SESSION['user_id']);
   <link rel="stylesheet" href="./css/auth.css">
 </head>
 <body>
+  <?php
+  $menuPrefix = '../../';
+  $currentPage = 'auth/auth/index.php';
+  require __DIR__ . '/../../menu.php';
+  ?>
   <main class="page">
     <h1>로그인 테스트</h1>
     <section class="ui-card auth-card">

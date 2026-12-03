@@ -26,7 +26,7 @@ require_once __DIR__ . '/includes/transfer-search.php';
 
         .transfer-layout {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+            grid-template-columns: clamp(16rem, 26vw, 21rem) minmax(0, 1fr);
             gap: 1rem;
             align-items: start;
         }
@@ -158,7 +158,7 @@ require_once __DIR__ . '/includes/transfer-search.php';
                                 <option value="">전체 구단</option>
                                 <?php foreach ($filterClubs as $club): ?>
                                     <?php $clubLabel = htmlspecialchars($club, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); ?>
-                                    <option value="<?= $clubLabel ?>"<?= $filters[$field] === $club ? ' selected' : '' ?>><?= $clubLabel ?></option>
+                                    <option value="<?= $clubLabel ?>" <?= $filters[$field] === $club ? ' selected' : '' ?>><?= $clubLabel ?></option>
                                 <?php endforeach; ?>
                             </select>
                         </label>
@@ -167,7 +167,7 @@ require_once __DIR__ . '/includes/transfer-search.php';
                         <select class="ui-input" name="position">
                             <option value="">전체 포지션</option>
                             <?php foreach ($positions as $code => $label): ?>
-                                <option value="<?= $code ?>"<?= $filters['position'] === $code ? ' selected' : '' ?>><?= $label ?></option>
+                                <option value="<?= $code ?>" <?= $filters['position'] === $code ? ' selected' : '' ?>><?= $label ?></option>
                             <?php endforeach; ?>
                         </select>
                     </label>

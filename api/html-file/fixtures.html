@@ -4,9 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2024-2025 프리미어리그 경기일정</title>
-  <link rel="stylesheet" href="./fixtures.css" />
+  <link rel="stylesheet" href="../../sports.css" />
+  <link rel="stylesheet" href="../css-file/fixtures.css" />
+  <script src="../js-file/site-menu.js" defer></script>
 </head>
-<body>
+<body class="api-page">
+  <header data-site-menu>
+    <nav class="site-nav" aria-label="주 메뉴"><a href="../../index.php">홈</a></nav>
+  </header>
+  <div class="page api-page-title">
+    <h1>경기 일정</h1>
+  </div>
   <div class="epl-wrap">
     <section class="epl-card" aria-label="2024-2025 프리미어리그 경기일정 필터">
       <div class="epl-header">
@@ -136,7 +144,7 @@
 
     async function loadFixtures() {
       try {
-        const res = await fetch("./fixtures.json");
+        const res = await fetch("../json/fixtures.json");
         if (!res.ok) throw new Error("fixtures.json을 불러오지 못했습니다.");
         const data = await res.json();
         EPL_24_25_FIXTURES = Array.isArray(data) ? data : [];
